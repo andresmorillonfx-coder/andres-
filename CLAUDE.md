@@ -9,6 +9,12 @@ Las versiones exactas (repo + commit) quedan en `skills-lock.json`.
 | grill-me / grilling | mattpocock/skills | Entrevista a fondo para afinar un plan (`/grill-me`) |
 | agent-browser | vercel-labs/agent-browser | Controlar un navegador desde la terminal |
 | hyperframes, hyperframes-cli (+ registry, media-use, slideshow, figma, reverse-any-video, style-sampling, remotion-to-hyperframes) | heygen-com/hyperframes | Hacer videos con HTML |
+| frontend-slides | zarazhangrui/frontend-slides | Presentaciones HTML animadas (ver `presentacion/`) |
+
+## Presentación del proyecto (`presentacion/`)
+
+- `index.html` es la fuente y usa `assets/`. Después de editarla, ejecuta `python3 build.py` dentro de `presentacion/` para regenerar `Palma-presentacion.html`, el archivo único que se entrega.
+- Orden de exposición: 1 Andrés, 2 Mauro, 3 Sebas, 4 Castellanos, 5 Maximiliano. Cada diapositiva lleva abajo el nombre de quien expone.
 
 ## Reglas
 
