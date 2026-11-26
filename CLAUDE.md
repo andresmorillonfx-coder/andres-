@@ -1,0 +1,27 @@
+# Skills de este repo
+
+Las skills están en `.claude/skills/` (instaladas con `npx skills add ... -a claude-code --copy`).
+Las versiones exactas (repo + commit) quedan en `skills-lock.json`.
+
+| Skill | Origen | Para qué |
+| --- | --- | --- |
+| find-skills | vercel-labs/skills | Buscar e instalar otras skills |
+| grill-me / grilling | mattpocock/skills | Entrevista a fondo para afinar un plan (`/grill-me`) |
+| agent-browser | vercel-labs/agent-browser | Controlar un navegador desde la terminal |
+| hyperframes, hyperframes-cli (+ registry, media-use, slideshow, figma, reverse-any-video, style-sampling, remotion-to-hyperframes) | heygen-com/hyperframes | Hacer videos con HTML |
+
+## Reglas
+
+- **find-skills**: antes de instalar una skill nueva, enseña al usuario qué hace (su SKILL.md y scripts) y pide confirmación. No uses `-g -y` sin permiso. Instala a nivel proyecto: `npx skills add <owner/repo> -s <skill> -a claude-code --copy -y`.
+- **hyperframes**: pregunta antes de mandar telemetría (`events`, `feedback`). Por defecto usa `HYPERFRAMES_NO_TELEMETRY=1`.
+
+## Notas para sesiones en la nube
+
+- **agent-browser**: el CLI no viene instalado. Antes de usarlo:
+  ```bash
+  npm i -g agent-browser
+  export AGENT_BROWSER_EXECUTABLE_PATH=$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome | head -1)
+  ```
+  No ejecutes `agent-browser install`, porque el Chromium ya está instalado. Solo abre sitios que permita la red del entorno.
+- **hyperframes**: el CLI se ejecuta con `node .claude/skills/hyperframes/scripts/plugin-cli.mjs <comando>`, que lo descarga con npx. Necesita Node 22+ y FFmpeg, y los dos ya están en el entorno.
+- **find-skills**: `npx skills find` necesita acceso a `skills.sh`. Si no hay acceso, la búsqueda sale vacía. `npx skills add owner/repo` sí funciona, porque descarga desde GitHub.
