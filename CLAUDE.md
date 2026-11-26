@@ -24,4 +24,5 @@ Las versiones exactas (repo + commit) quedan en `skills-lock.json`.
   ```
   No ejecutes `agent-browser install`, porque el Chromium ya está instalado. Solo abre sitios que permita la red del entorno.
 - **hyperframes**: el CLI se ejecuta con `node .claude/skills/hyperframes/scripts/plugin-cli.mjs <comando>`, que lo descarga con npx. Necesita Node 22+ y FFmpeg, y los dos ya están en el entorno.
-- **find-skills**: `npx skills find` necesita acceso a `skills.sh`. Si no hay acceso, la búsqueda sale vacía. `npx skills add owner/repo` sí funciona, porque descarga desde GitHub.
+- **find-skills**: `npx skills find` necesita acceso a `skills.sh`. El entorno en la nube "andres-" ya lo permite. Ejecútalo con `NODE_USE_ENV_PROXY=1 npx skills find <consulta>`, porque sin esa variable el `fetch` de Node se salta el proxy y la búsqueda sale vacía sin avisar. `npx skills add owner/repo` funciona en cualquier entorno, porque descarga desde GitHub.
+- Las cifras de instalaciones de skills.sh se pueden inflar: hay copias de skills famosas en repos desconocidos con más de 1M de instalaciones. Prefiere el repo original y revisa el código antes de instalar.
